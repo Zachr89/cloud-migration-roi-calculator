@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Migration ROI Calculator - 5-Year TCO Analysis</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cloud Migration ROI Calculator</h1>
+      <p class="subtitle">Uncover hidden costs and compare 5-year TCO across providers</p>
+    </header>
+
+    <main>
+      <!-- Input Section -->
+      <section class="input-section card">
+        <h2>Current Infrastructure</h2>
+        
+        <div class="input-method-toggle">
+          <button class="toggle-btn active" data-method="specs">Infrastructure Specs</button>
+          <button class="toggle-btn" data-method="bill">Current Bill</button>
+        </div>
+
+        <form id="calculator-form">
+          <!-- Specs Input (default) -->
+          <div id="specs-input" class="input-method">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vcpus">vCPUs</label>
+                <input type="number" id="vcpus" name="vcpus" value="16" min="1" max="512">
+              </div>
+              <div class="form-group">
+                <label for="ram">RAM (GB)</label>
+                <input type="number" id="ram" name="ram" value="64" min="1" max="2048">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="storage">Storage (GB)</label>
+                <input type="number" id="storage" name="storage" value="500" min="10" max="50000">
+              </div>
+              <div class="form-group">
+                <label for="bandwidth">Bandwidth (TB/month)</label>
+                <input type="number" id="bandwidth" name="bandwidth" value="5" min="0.1" max="1000" step="0.1">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="current-provider">Current Provider</label>
+              <select id="current-provider" name="currentProvider">
+                <option value="aws">AWS</option>
+                <option value="gcp">Google Cloud Platform</option>
+                <option value="azure">Microsoft Azure</option>
+                <option value="digitalocean">DigitalOcean</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Bill Input (hidden by default) -->
+          <div id="bill-input" class="input-method hidden">
+            <div class="form-group">
+              <label for="monthly-bill">Current Monthly Bill ($)</label>
+              <input type="number" id="monthly-bill" name="monthlyBill" value="2500" min="10" max="1000000">
+            </div>
+            <div class="form-group">
+              <label for="bill-provider">Current Provider</label>
+              <select id="bill-provider" name="billProvider">
+                <option value="aws">AWS</option>
+                <option value="gcp">Google Cloud Platform</option>
+                <option value="azure">Microsoft Azure</option>
+                <option value="digitalocean">DigitalOcean</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="include-support" name="includeSupport" checked>
+              Include premium support costs (12-15% of bill)
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="include-hidden" name="includeHidden" checked>
+              Include hidden costs (egress, API calls, monitoring)
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Calculate ROI</button>
+        </form>
+      </section>
+
+      <!-- Results Section -->
+      <section id="results-section" class="results-section hidden">
+        <div class="comparison-grid" id="comparison-grid">
+          <!-- Dynamically generated comparison cards -->
+        </div>
+
+        <div class="savings-summary card" id="savings-summary">
+          <!-- Dynamically generated savings summary -->
+        </div>
+
+        <div class="hidden-costs-breakdown card">
+          <h3>Hidden Cost Analysis</h3>
+          <div id="hidden-costs-content">
+            <!-- Dynamically generated hidden costs -->
+          </div>
+        </div>
+
+        <div class="export-section">
+          <button id="export-pdf" class="btn-secondary">Export PDF Report ($29)</button>
+          <p class="export-note">Professional report with custom branding and migration checklist</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built to expose cloud provider pricing tactics • <a href="https://github.com/yourusername/cloud-migration-roi-calculator">GitHub</a></p>
+    </footer>
+  </div>
+
+  <!-- Stripe Checkout Modal -->
+  <div id="checkout-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <h3>Unlock PDF Export</h3>
+      <p>Get a professional PDF report with:</p>
+      <ul>
+        <li>Executive summary with 5-year projections</li>
+        <li>Detailed hidden cost breakdown</li>
+        <li>Technical migration checklist</li>
+        <li>Custom branding (add your company logo)</li>
+      </ul>
+      <p class="price">One-time payment: $29</p>
+      <button id="checkout-button" class="btn-primary">Purchase Report Access</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

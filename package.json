@@ -1,0 +1,22 @@
+{
+  "name": "cloud-migration-roi-calculator",
+  "version": "1.0.0",
+  "description": "5-year TCO calculator for cloud migration decisions with PDF export",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "stripe": "^14.14.0",
+    "dotenv": "^16.4.1",
+    "puppeteer": "^21.9.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "vite": "^5.1.0"
+  }
+}
